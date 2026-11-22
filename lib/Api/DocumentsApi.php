@@ -74,10 +74,19 @@ class DocumentsApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
+        'createDocumentUploadUrl' => [
+            'application/json',
+        ],
         'deleteDocument' => [
             'application/json',
         ],
         'getDocument' => [
+            'application/json',
+        ],
+        'getDocumentContent' => [
+            'application/json',
+        ],
+        'getDocumentDownloadUrl' => [
             'application/json',
         ],
         'listDocumentTypes' => [
@@ -135,6 +144,308 @@ class DocumentsApi
     public function getConfig()
     {
         return $this->config;
+    }
+
+    /**
+     * Operation createDocumentUploadUrl
+     *
+     * Get a link to upload a document&#39;s file to
+     *
+     * @param  \Dockflow\Sdk\Model\DocumentUploadUrlRequest $document_upload_url_request document_upload_url_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createDocumentUploadUrl'] to see the possible values for this operation
+     *
+     * @throws \Dockflow\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Dockflow\Sdk\Model\CreateDocumentUploadUrl201Response|\Dockflow\Sdk\Model\CreateDocumentUploadUrl400Response
+     */
+    public function createDocumentUploadUrl($document_upload_url_request, string $contentType = self::contentTypes['createDocumentUploadUrl'][0])
+    {
+        list($response) = $this->createDocumentUploadUrlWithHttpInfo($document_upload_url_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation createDocumentUploadUrlWithHttpInfo
+     *
+     * Get a link to upload a document&#39;s file to
+     *
+     * @param  \Dockflow\Sdk\Model\DocumentUploadUrlRequest $document_upload_url_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createDocumentUploadUrl'] to see the possible values for this operation
+     *
+     * @throws \Dockflow\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Dockflow\Sdk\Model\CreateDocumentUploadUrl201Response|\Dockflow\Sdk\Model\CreateDocumentUploadUrl400Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function createDocumentUploadUrlWithHttpInfo($document_upload_url_request, string $contentType = self::contentTypes['createDocumentUploadUrl'][0])
+    {
+        $request = $this->createDocumentUploadUrlRequest($document_upload_url_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse ? $eResponse->getHeaders() : null,
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 201:
+                    return $this->handleResponseWithDataType(
+                        '\Dockflow\Sdk\Model\CreateDocumentUploadUrl201Response',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Dockflow\Sdk\Model\CreateDocumentUploadUrl400Response',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Dockflow\Sdk\Model\CreateDocumentUploadUrl201Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 201:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Dockflow\Sdk\Model\CreateDocumentUploadUrl201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Dockflow\Sdk\Model\CreateDocumentUploadUrl400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation createDocumentUploadUrlAsync
+     *
+     * Get a link to upload a document&#39;s file to
+     *
+     * @param  \Dockflow\Sdk\Model\DocumentUploadUrlRequest $document_upload_url_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createDocumentUploadUrl'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createDocumentUploadUrlAsync($document_upload_url_request, string $contentType = self::contentTypes['createDocumentUploadUrl'][0])
+    {
+        return $this->createDocumentUploadUrlAsyncWithHttpInfo($document_upload_url_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation createDocumentUploadUrlAsyncWithHttpInfo
+     *
+     * Get a link to upload a document&#39;s file to
+     *
+     * @param  \Dockflow\Sdk\Model\DocumentUploadUrlRequest $document_upload_url_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createDocumentUploadUrl'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createDocumentUploadUrlAsyncWithHttpInfo($document_upload_url_request, string $contentType = self::contentTypes['createDocumentUploadUrl'][0])
+    {
+        $returnType = '\Dockflow\Sdk\Model\CreateDocumentUploadUrl201Response';
+        $request = $this->createDocumentUploadUrlRequest($document_upload_url_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'createDocumentUploadUrl'
+     *
+     * @param  \Dockflow\Sdk\Model\DocumentUploadUrlRequest $document_upload_url_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createDocumentUploadUrl'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function createDocumentUploadUrlRequest($document_upload_url_request, string $contentType = self::contentTypes['createDocumentUploadUrl'][0])
+    {
+
+        // verify the required parameter 'document_upload_url_request' is set
+        if ($document_upload_url_request === null || (is_array($document_upload_url_request) && count($document_upload_url_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $document_upload_url_request when calling createDocumentUploadUrl'
+            );
+        }
+
+
+        $resourcePath = '/v3/downstream/documents/upload-url';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($document_upload_url_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($document_upload_url_request), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $document_upload_url_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
     }
 
     /**
@@ -608,6 +919,646 @@ class DocumentsApi
 
 
         $resourcePath = '/v3/downstream/documents/{reference}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($reference !== null) {
+            $resourcePath = str_replace(
+                '{reference}',
+                ObjectSerializer::toPathValue($reference),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getDocumentContent
+     *
+     * Get a document&#39;s file, base64-encoded
+     *
+     * @param  string $reference reference (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDocumentContent'] to see the possible values for this operation
+     *
+     * @throws \Dockflow\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Dockflow\Sdk\Model\GetDocumentContent200Response|string|string
+     */
+    public function getDocumentContent($reference, string $contentType = self::contentTypes['getDocumentContent'][0])
+    {
+        list($response) = $this->getDocumentContentWithHttpInfo($reference, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getDocumentContentWithHttpInfo
+     *
+     * Get a document&#39;s file, base64-encoded
+     *
+     * @param  string $reference (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDocumentContent'] to see the possible values for this operation
+     *
+     * @throws \Dockflow\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Dockflow\Sdk\Model\GetDocumentContent200Response|string|string, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getDocumentContentWithHttpInfo($reference, string $contentType = self::contentTypes['getDocumentContent'][0])
+    {
+        $request = $this->getDocumentContentRequest($reference, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse ? $eResponse->getHeaders() : null,
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Dockflow\Sdk\Model\GetDocumentContent200Response',
+                        $request,
+                        $response,
+                    );
+                case 410:
+                    return $this->handleResponseWithDataType(
+                        'string',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        'string',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Dockflow\Sdk\Model\GetDocumentContent200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Dockflow\Sdk\Model\GetDocumentContent200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 410:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'string',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'string',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getDocumentContentAsync
+     *
+     * Get a document&#39;s file, base64-encoded
+     *
+     * @param  string $reference (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDocumentContent'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getDocumentContentAsync($reference, string $contentType = self::contentTypes['getDocumentContent'][0])
+    {
+        return $this->getDocumentContentAsyncWithHttpInfo($reference, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getDocumentContentAsyncWithHttpInfo
+     *
+     * Get a document&#39;s file, base64-encoded
+     *
+     * @param  string $reference (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDocumentContent'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getDocumentContentAsyncWithHttpInfo($reference, string $contentType = self::contentTypes['getDocumentContent'][0])
+    {
+        $returnType = '\Dockflow\Sdk\Model\GetDocumentContent200Response';
+        $request = $this->getDocumentContentRequest($reference, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getDocumentContent'
+     *
+     * @param  string $reference (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDocumentContent'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getDocumentContentRequest($reference, string $contentType = self::contentTypes['getDocumentContent'][0])
+    {
+
+        // verify the required parameter 'reference' is set
+        if ($reference === null || (is_array($reference) && count($reference) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $reference when calling getDocumentContent'
+            );
+        }
+
+
+        $resourcePath = '/v3/downstream/documents/{reference}/content';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($reference !== null) {
+            $resourcePath = str_replace(
+                '{reference}',
+                ObjectSerializer::toPathValue($reference),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getDocumentDownloadUrl
+     *
+     * Get a short-lived link to a document&#39;s file
+     *
+     * @param  string $reference reference (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDocumentDownloadUrl'] to see the possible values for this operation
+     *
+     * @throws \Dockflow\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Dockflow\Sdk\Model\GetDocumentDownloadUrl200Response|string|string|string
+     */
+    public function getDocumentDownloadUrl($reference, string $contentType = self::contentTypes['getDocumentDownloadUrl'][0])
+    {
+        list($response) = $this->getDocumentDownloadUrlWithHttpInfo($reference, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getDocumentDownloadUrlWithHttpInfo
+     *
+     * Get a short-lived link to a document&#39;s file
+     *
+     * @param  string $reference (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDocumentDownloadUrl'] to see the possible values for this operation
+     *
+     * @throws \Dockflow\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Dockflow\Sdk\Model\GetDocumentDownloadUrl200Response|string|string|string, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getDocumentDownloadUrlWithHttpInfo($reference, string $contentType = self::contentTypes['getDocumentDownloadUrl'][0])
+    {
+        $request = $this->getDocumentDownloadUrlRequest($reference, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse ? $eResponse->getHeaders() : null,
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Dockflow\Sdk\Model\GetDocumentDownloadUrl200Response',
+                        $request,
+                        $response,
+                    );
+                case 410:
+                    return $this->handleResponseWithDataType(
+                        'string',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        'string',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        'string',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Dockflow\Sdk\Model\GetDocumentDownloadUrl200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Dockflow\Sdk\Model\GetDocumentDownloadUrl200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 410:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'string',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'string',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'string',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getDocumentDownloadUrlAsync
+     *
+     * Get a short-lived link to a document&#39;s file
+     *
+     * @param  string $reference (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDocumentDownloadUrl'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getDocumentDownloadUrlAsync($reference, string $contentType = self::contentTypes['getDocumentDownloadUrl'][0])
+    {
+        return $this->getDocumentDownloadUrlAsyncWithHttpInfo($reference, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getDocumentDownloadUrlAsyncWithHttpInfo
+     *
+     * Get a short-lived link to a document&#39;s file
+     *
+     * @param  string $reference (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDocumentDownloadUrl'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getDocumentDownloadUrlAsyncWithHttpInfo($reference, string $contentType = self::contentTypes['getDocumentDownloadUrl'][0])
+    {
+        $returnType = '\Dockflow\Sdk\Model\GetDocumentDownloadUrl200Response';
+        $request = $this->getDocumentDownloadUrlRequest($reference, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getDocumentDownloadUrl'
+     *
+     * @param  string $reference (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDocumentDownloadUrl'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getDocumentDownloadUrlRequest($reference, string $contentType = self::contentTypes['getDocumentDownloadUrl'][0])
+    {
+
+        // verify the required parameter 'reference' is set
+        if ($reference === null || (is_array($reference) && count($reference) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $reference when calling getDocumentDownloadUrl'
+            );
+        }
+
+
+        $resourcePath = '/v3/downstream/documents/{reference}/download-url';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];

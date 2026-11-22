@@ -72,6 +72,18 @@ class DocumentsApiTest extends TestCase
     }
 
     /**
+     * Test case for createDocumentUploadUrl
+     *
+     * Get a link to upload a document's file to.
+     *
+     */
+    public function testCreateDocumentUploadUrl()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for deleteDocument
      *
      * Delete a document.
@@ -90,6 +102,30 @@ class DocumentsApiTest extends TestCase
      *
      */
     public function testGetDocument()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getDocumentContent
+     *
+     * Get a document's file, base64-encoded.
+     *
+     */
+    public function testGetDocumentContent()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getDocumentDownloadUrl
+     *
+     * Get a short-lived link to a document's file.
+     *
+     */
+    public function testGetDocumentDownloadUrl()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
