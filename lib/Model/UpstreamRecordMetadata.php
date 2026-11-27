@@ -60,7 +60,8 @@ class UpstreamRecordMetadata implements ModelInterface, ArrayAccess, \JsonSerial
         'last_updated' => '\DateTime',
         'carrier_name' => 'string',
         'carrier_scac' => 'string',
-        'is_active' => 'bool'
+        'is_active' => 'bool',
+        'created_at' => '\DateTime'
     ];
 
     /**
@@ -74,7 +75,8 @@ class UpstreamRecordMetadata implements ModelInterface, ArrayAccess, \JsonSerial
         'last_updated' => 'date-time',
         'carrier_name' => null,
         'carrier_scac' => null,
-        'is_active' => null
+        'is_active' => null,
+        'created_at' => 'date-time'
     ];
 
     /**
@@ -86,7 +88,8 @@ class UpstreamRecordMetadata implements ModelInterface, ArrayAccess, \JsonSerial
         'last_updated' => false,
         'carrier_name' => true,
         'carrier_scac' => true,
-        'is_active' => false
+        'is_active' => false,
+        'created_at' => false
     ];
 
     /**
@@ -178,7 +181,8 @@ class UpstreamRecordMetadata implements ModelInterface, ArrayAccess, \JsonSerial
         'last_updated' => 'last_updated',
         'carrier_name' => 'carrier_name',
         'carrier_scac' => 'carrier_scac',
-        'is_active' => 'is_active'
+        'is_active' => 'is_active',
+        'created_at' => 'created_at'
     ];
 
     /**
@@ -190,7 +194,8 @@ class UpstreamRecordMetadata implements ModelInterface, ArrayAccess, \JsonSerial
         'last_updated' => 'setLastUpdated',
         'carrier_name' => 'setCarrierName',
         'carrier_scac' => 'setCarrierScac',
-        'is_active' => 'setIsActive'
+        'is_active' => 'setIsActive',
+        'created_at' => 'setCreatedAt'
     ];
 
     /**
@@ -202,7 +207,8 @@ class UpstreamRecordMetadata implements ModelInterface, ArrayAccess, \JsonSerial
         'last_updated' => 'getLastUpdated',
         'carrier_name' => 'getCarrierName',
         'carrier_scac' => 'getCarrierScac',
-        'is_active' => 'getIsActive'
+        'is_active' => 'getIsActive',
+        'created_at' => 'getCreatedAt'
     ];
 
     /**
@@ -266,6 +272,7 @@ class UpstreamRecordMetadata implements ModelInterface, ArrayAccess, \JsonSerial
         $this->setIfExists('carrier_name', $data ?? [], null);
         $this->setIfExists('carrier_scac', $data ?? [], null);
         $this->setIfExists('is_active', $data ?? [], null);
+        $this->setIfExists('created_at', $data ?? [], null);
     }
 
     /**
@@ -428,6 +435,33 @@ class UpstreamRecordMetadata implements ModelInterface, ArrayAccess, \JsonSerial
             throw new \InvalidArgumentException('non-nullable is_active cannot be null');
         }
         $this->container['is_active'] = $is_active;
+
+        return $this;
+    }
+
+    /**
+     * Gets created_at
+     *
+     * @return \DateTime|null
+     */
+    public function getCreatedAt()
+    {
+        return $this->container['created_at'];
+    }
+
+    /**
+     * Sets created_at
+     *
+     * @param \DateTime|null $created_at created_at
+     *
+     * @return self
+     */
+    public function setCreatedAt($created_at)
+    {
+        if (is_null($created_at)) {
+            throw new \InvalidArgumentException('non-nullable created_at cannot be null');
+        }
+        $this->container['created_at'] = $created_at;
 
         return $this;
     }

@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **additional_references** | [**\Dockflow\Sdk\Model\UpstreamRecordAdditionalReferences**](UpstreamRecordAdditionalReferences.md) |  |
 **data_quality** | [**\Dockflow\Sdk\Model\UpstreamRecordDataQuality**](UpstreamRecordDataQuality.md) |  |
 **metadata** | [**\Dockflow\Sdk\Model\UpstreamRecordMetadata**](UpstreamRecordMetadata.md) |  |
+**partners** | [**\Dockflow\Sdk\Model\UpstreamRecordPartnersInner[]**](UpstreamRecordPartnersInner.md) | The other organisations on this tradeflow, oldest link first. Your own organisation is not listed. | [optional]
 **locations** | **object[]** |  | [optional]
 **containers** | **object[]** |  | [optional]
 **vessels** | **object[]** |  | [optional]

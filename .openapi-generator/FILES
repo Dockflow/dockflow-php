@@ -39,6 +39,7 @@ docs/Model/UpstreamRecord.md
 docs/Model/UpstreamRecordAdditionalReferences.md
 docs/Model/UpstreamRecordDataQuality.md
 docs/Model/UpstreamRecordMetadata.md
+docs/Model/UpstreamRecordPartnersInner.md
 docs/Model/WidgetContainer.md
 docs/Model/WidgetCountry.md
 docs/Model/WidgetLeg.md
@@ -89,6 +90,7 @@ lib/Model/UpstreamRecord.php
 lib/Model/UpstreamRecordAdditionalReferences.php
 lib/Model/UpstreamRecordDataQuality.php
 lib/Model/UpstreamRecordMetadata.php
+lib/Model/UpstreamRecordPartnersInner.php
 lib/Model/WidgetContainer.php
 lib/Model/WidgetCountry.php
 lib/Model/WidgetLeg.php
@@ -134,6 +136,7 @@ test/Model/UploadDocument400ResponseTest.php
 test/Model/UpstreamRecordAdditionalReferencesTest.php
 test/Model/UpstreamRecordDataQualityTest.php
 test/Model/UpstreamRecordMetadataTest.php
+test/Model/UpstreamRecordPartnersInnerTest.php
 test/Model/UpstreamRecordTest.php
 test/Model/WidgetContainerTest.php
 test/Model/WidgetCountryTest.php

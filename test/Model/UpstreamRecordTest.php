@@ -143,6 +143,15 @@ class UpstreamRecordTest extends TestCase
     }
 
     /**
+     * Test attribute "partners"
+     */
+    public function testPropertyPartners()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "locations"
      */
     public function testPropertyLocations()

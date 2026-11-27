@@ -65,6 +65,7 @@ class UpstreamRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'additional_references' => '\Dockflow\Sdk\Model\UpstreamRecordAdditionalReferences',
         'data_quality' => '\Dockflow\Sdk\Model\UpstreamRecordDataQuality',
         'metadata' => '\Dockflow\Sdk\Model\UpstreamRecordMetadata',
+        'partners' => '\Dockflow\Sdk\Model\UpstreamRecordPartnersInner[]',
         'locations' => 'object[]',
         'containers' => 'object[]',
         'vessels' => 'object[]',
@@ -87,6 +88,7 @@ class UpstreamRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'additional_references' => null,
         'data_quality' => null,
         'metadata' => null,
+        'partners' => null,
         'locations' => null,
         'containers' => null,
         'vessels' => null,
@@ -107,6 +109,7 @@ class UpstreamRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'additional_references' => false,
         'data_quality' => false,
         'metadata' => false,
+        'partners' => false,
         'locations' => false,
         'containers' => false,
         'vessels' => false,
@@ -207,6 +210,7 @@ class UpstreamRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'additional_references' => 'additional_references',
         'data_quality' => 'data_quality',
         'metadata' => 'metadata',
+        'partners' => 'partners',
         'locations' => 'locations',
         'containers' => 'containers',
         'vessels' => 'vessels',
@@ -227,6 +231,7 @@ class UpstreamRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'additional_references' => 'setAdditionalReferences',
         'data_quality' => 'setDataQuality',
         'metadata' => 'setMetadata',
+        'partners' => 'setPartners',
         'locations' => 'setLocations',
         'containers' => 'setContainers',
         'vessels' => 'setVessels',
@@ -247,6 +252,7 @@ class UpstreamRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'additional_references' => 'getAdditionalReferences',
         'data_quality' => 'getDataQuality',
         'metadata' => 'getMetadata',
+        'partners' => 'getPartners',
         'locations' => 'getLocations',
         'containers' => 'getContainers',
         'vessels' => 'getVessels',
@@ -318,6 +324,7 @@ class UpstreamRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('additional_references', $data ?? [], null);
         $this->setIfExists('data_quality', $data ?? [], null);
         $this->setIfExists('metadata', $data ?? [], null);
+        $this->setIfExists('partners', $data ?? [], null);
         $this->setIfExists('locations', $data ?? [], null);
         $this->setIfExists('containers', $data ?? [], null);
         $this->setIfExists('vessels', $data ?? [], null);
@@ -587,6 +594,33 @@ class UpstreamRecord implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable metadata cannot be null');
         }
         $this->container['metadata'] = $metadata;
+
+        return $this;
+    }
+
+    /**
+     * Gets partners
+     *
+     * @return \Dockflow\Sdk\Model\UpstreamRecordPartnersInner[]|null
+     */
+    public function getPartners()
+    {
+        return $this->container['partners'];
+    }
+
+    /**
+     * Sets partners
+     *
+     * @param \Dockflow\Sdk\Model\UpstreamRecordPartnersInner[]|null $partners The other organisations on this tradeflow, oldest link first. Your own organisation is not listed.
+     *
+     * @return self
+     */
+    public function setPartners($partners)
+    {
+        if (is_null($partners)) {
+            throw new \InvalidArgumentException('non-nullable partners cannot be null');
+        }
+        $this->container['partners'] = $partners;
 
         return $this;
     }
