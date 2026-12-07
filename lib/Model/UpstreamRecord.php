@@ -66,10 +66,11 @@ class UpstreamRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'data_quality' => '\Dockflow\Sdk\Model\UpstreamRecordDataQuality',
         'metadata' => '\Dockflow\Sdk\Model\UpstreamRecordMetadata',
         'partners' => '\Dockflow\Sdk\Model\UpstreamRecordPartnersInner[]',
+        'custom_properties' => '\Dockflow\Sdk\Model\UpstreamRecordCustomPropertiesInner[]',
         'locations' => 'object[]',
-        'containers' => 'object[]',
+        'containers' => '\Dockflow\Sdk\Model\UpstreamRecordContainersInner[]',
         'vessels' => 'object[]',
-        'shipment' => 'object',
+        'shipment' => '\Dockflow\Sdk\Model\UpstreamRecordShipment',
         'events' => 'object[]'
     ];
 
@@ -89,6 +90,7 @@ class UpstreamRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'data_quality' => null,
         'metadata' => null,
         'partners' => null,
+        'custom_properties' => null,
         'locations' => null,
         'containers' => null,
         'vessels' => null,
@@ -110,6 +112,7 @@ class UpstreamRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'data_quality' => false,
         'metadata' => false,
         'partners' => false,
+        'custom_properties' => false,
         'locations' => false,
         'containers' => false,
         'vessels' => false,
@@ -211,6 +214,7 @@ class UpstreamRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'data_quality' => 'data_quality',
         'metadata' => 'metadata',
         'partners' => 'partners',
+        'custom_properties' => 'custom_properties',
         'locations' => 'locations',
         'containers' => 'containers',
         'vessels' => 'vessels',
@@ -232,6 +236,7 @@ class UpstreamRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'data_quality' => 'setDataQuality',
         'metadata' => 'setMetadata',
         'partners' => 'setPartners',
+        'custom_properties' => 'setCustomProperties',
         'locations' => 'setLocations',
         'containers' => 'setContainers',
         'vessels' => 'setVessels',
@@ -253,6 +258,7 @@ class UpstreamRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         'data_quality' => 'getDataQuality',
         'metadata' => 'getMetadata',
         'partners' => 'getPartners',
+        'custom_properties' => 'getCustomProperties',
         'locations' => 'getLocations',
         'containers' => 'getContainers',
         'vessels' => 'getVessels',
@@ -325,6 +331,7 @@ class UpstreamRecord implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('data_quality', $data ?? [], null);
         $this->setIfExists('metadata', $data ?? [], null);
         $this->setIfExists('partners', $data ?? [], null);
+        $this->setIfExists('custom_properties', $data ?? [], null);
         $this->setIfExists('locations', $data ?? [], null);
         $this->setIfExists('containers', $data ?? [], null);
         $this->setIfExists('vessels', $data ?? [], null);
@@ -626,6 +633,33 @@ class UpstreamRecord implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets custom_properties
+     *
+     * @return \Dockflow\Sdk\Model\UpstreamRecordCustomPropertiesInner[]|null
+     */
+    public function getCustomProperties()
+    {
+        return $this->container['custom_properties'];
+    }
+
+    /**
+     * Sets custom_properties
+     *
+     * @param \Dockflow\Sdk\Model\UpstreamRecordCustomPropertiesInner[]|null $custom_properties Custom properties on the tradeflow, sorted by key. Downstream takes them as custom_references, an object keyed by the property reference.
+     *
+     * @return self
+     */
+    public function setCustomProperties($custom_properties)
+    {
+        if (is_null($custom_properties)) {
+            throw new \InvalidArgumentException('non-nullable custom_properties cannot be null');
+        }
+        $this->container['custom_properties'] = $custom_properties;
+
+        return $this;
+    }
+
+    /**
      * Gets locations
      *
      * @return object[]|null
@@ -655,7 +689,7 @@ class UpstreamRecord implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets containers
      *
-     * @return object[]|null
+     * @return \Dockflow\Sdk\Model\UpstreamRecordContainersInner[]|null
      */
     public function getContainers()
     {
@@ -665,7 +699,7 @@ class UpstreamRecord implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets containers
      *
-     * @param object[]|null $containers containers
+     * @param \Dockflow\Sdk\Model\UpstreamRecordContainersInner[]|null $containers containers
      *
      * @return self
      */
@@ -709,7 +743,7 @@ class UpstreamRecord implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets shipment
      *
-     * @return object|null
+     * @return \Dockflow\Sdk\Model\UpstreamRecordShipment|null
      */
     public function getShipment()
     {
@@ -719,7 +753,7 @@ class UpstreamRecord implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets shipment
      *
-     * @param object|null $shipment shipment
+     * @param \Dockflow\Sdk\Model\UpstreamRecordShipment|null $shipment shipment
      *
      * @return self
      */
