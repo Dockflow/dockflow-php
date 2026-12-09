@@ -80,6 +80,15 @@ class DocumentUploadUrlRequestTest extends TestCase
     }
 
     /**
+     * Test attribute "document_reference"
+     */
+    public function testPropertyDocumentReference()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "tradeflow_reference"
      */
     public function testPropertyTradeflowReference()

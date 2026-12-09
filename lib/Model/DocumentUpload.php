@@ -57,6 +57,7 @@ class DocumentUpload implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
+        'document_reference' => 'string',
         'tradeflow_reference' => 'string',
         'document_extension' => 'string',
         'document_payload_base64' => 'string',
@@ -73,6 +74,7 @@ class DocumentUpload implements ModelInterface, ArrayAccess, \JsonSerializable
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'document_reference' => null,
         'tradeflow_reference' => null,
         'document_extension' => null,
         'document_payload_base64' => null,
@@ -87,6 +89,7 @@ class DocumentUpload implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'document_reference' => false,
         'tradeflow_reference' => false,
         'document_extension' => false,
         'document_payload_base64' => false,
@@ -181,6 +184,7 @@ class DocumentUpload implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
+        'document_reference' => 'document_reference',
         'tradeflow_reference' => 'tradeflow_reference',
         'document_extension' => 'document_extension',
         'document_payload_base64' => 'document_payload_base64',
@@ -195,6 +199,7 @@ class DocumentUpload implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
+        'document_reference' => 'setDocumentReference',
         'tradeflow_reference' => 'setTradeflowReference',
         'document_extension' => 'setDocumentExtension',
         'document_payload_base64' => 'setDocumentPayloadBase64',
@@ -209,6 +214,7 @@ class DocumentUpload implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
+        'document_reference' => 'getDocumentReference',
         'tradeflow_reference' => 'getTradeflowReference',
         'document_extension' => 'getDocumentExtension',
         'document_payload_base64' => 'getDocumentPayloadBase64',
@@ -313,6 +319,7 @@ class DocumentUpload implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('document_reference', $data ?? [], null);
         $this->setIfExists('tradeflow_reference', $data ?? [], null);
         $this->setIfExists('document_extension', $data ?? [], null);
         $this->setIfExists('document_payload_base64', $data ?? [], null);
@@ -348,6 +355,18 @@ class DocumentUpload implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        if (!is_null($this->container['document_reference']) && (mb_strlen($this->container['document_reference']) > 255)) {
+            $invalidProperties[] = "invalid value for 'document_reference', the character length must be smaller than or equal to 255.";
+        }
+
+        if (!is_null($this->container['document_reference']) && (mb_strlen($this->container['document_reference']) < 1)) {
+            $invalidProperties[] = "invalid value for 'document_reference', the character length must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['document_reference']) && !preg_match("/^(?!\\d+$)(?!\\.{1,2}$)(?!\\s)(?![\\s\\S]*\\s$)[^\/]+$/", $this->container['document_reference'])) {
+            $invalidProperties[] = "invalid value for 'document_reference', must be conform to the pattern /^(?!\\d+$)(?!\\.{1,2}$)(?!\\s)(?![\\s\\S]*\\s$)[^\/]+$/.";
+        }
+
         if ($this->container['tradeflow_reference'] === null) {
             $invalidProperties[] = "'tradeflow_reference' can't be null";
         }
@@ -380,6 +399,43 @@ class DocumentUpload implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets document_reference
+     *
+     * @return string|null
+     */
+    public function getDocumentReference()
+    {
+        return $this->container['document_reference'];
+    }
+
+    /**
+     * Sets document_reference
+     *
+     * @param string|null $document_reference Your own reference for this document, unique within your account and visible only to you. Not only digits. Omitted: the document id. Every documents endpoint finds a document by it.
+     *
+     * @return self
+     */
+    public function setDocumentReference($document_reference)
+    {
+        if (is_null($document_reference)) {
+            throw new \InvalidArgumentException('non-nullable document_reference cannot be null');
+        }
+        if ((mb_strlen($document_reference) > 255)) {
+            throw new \InvalidArgumentException('invalid length for $document_reference when calling DocumentUpload., must be smaller than or equal to 255.');
+        }
+        if ((mb_strlen($document_reference) < 1)) {
+            throw new \InvalidArgumentException('invalid length for $document_reference when calling DocumentUpload., must be bigger than or equal to 1.');
+        }
+        if ((!preg_match("/^(?!\\d+$)(?!\\.{1,2}$)(?!\\s)(?![\\s\\S]*\\s$)[^\/]+$/", ObjectSerializer::toString($document_reference)))) {
+            throw new \InvalidArgumentException("invalid value for \$document_reference when calling DocumentUpload., must conform to the pattern /^(?!\\d+$)(?!\\.{1,2}$)(?!\\s)(?![\\s\\S]*\\s$)[^\/]+$/.");
+        }
+
+        $this->container['document_reference'] = $document_reference;
+
+        return $this;
+    }
 
     /**
      * Gets tradeflow_reference

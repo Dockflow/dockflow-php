@@ -58,6 +58,7 @@ class GetDocumentContent200Response implements ModelInterface, ArrayAccess, \Jso
      */
     protected static $openAPITypes = [
         'id' => 'int',
+        'document_reference' => 'string',
         'filename' => 'string',
         'document_filename' => 'string',
         'document_extension' => 'string',
@@ -74,6 +75,7 @@ class GetDocumentContent200Response implements ModelInterface, ArrayAccess, \Jso
      */
     protected static $openAPIFormats = [
         'id' => null,
+        'document_reference' => null,
         'filename' => null,
         'document_filename' => null,
         'document_extension' => null,
@@ -88,6 +90,7 @@ class GetDocumentContent200Response implements ModelInterface, ArrayAccess, \Jso
      */
     protected static array $openAPINullables = [
         'id' => false,
+        'document_reference' => false,
         'filename' => false,
         'document_filename' => true,
         'document_extension' => false,
@@ -182,6 +185,7 @@ class GetDocumentContent200Response implements ModelInterface, ArrayAccess, \Jso
      */
     protected static $attributeMap = [
         'id' => 'id',
+        'document_reference' => 'document_reference',
         'filename' => 'filename',
         'document_filename' => 'document_filename',
         'document_extension' => 'document_extension',
@@ -196,6 +200,7 @@ class GetDocumentContent200Response implements ModelInterface, ArrayAccess, \Jso
      */
     protected static $setters = [
         'id' => 'setId',
+        'document_reference' => 'setDocumentReference',
         'filename' => 'setFilename',
         'document_filename' => 'setDocumentFilename',
         'document_extension' => 'setDocumentExtension',
@@ -210,6 +215,7 @@ class GetDocumentContent200Response implements ModelInterface, ArrayAccess, \Jso
      */
     protected static $getters = [
         'id' => 'getId',
+        'document_reference' => 'getDocumentReference',
         'filename' => 'getFilename',
         'document_filename' => 'getDocumentFilename',
         'document_extension' => 'getDocumentExtension',
@@ -275,6 +281,7 @@ class GetDocumentContent200Response implements ModelInterface, ArrayAccess, \Jso
     public function __construct(?array $data = null)
     {
         $this->setIfExists('id', $data ?? [], null);
+        $this->setIfExists('document_reference', $data ?? [], null);
         $this->setIfExists('filename', $data ?? [], null);
         $this->setIfExists('document_filename', $data ?? [], null);
         $this->setIfExists('document_extension', $data ?? [], null);
@@ -311,6 +318,9 @@ class GetDocumentContent200Response implements ModelInterface, ArrayAccess, \Jso
 
         if ($this->container['id'] === null) {
             $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['document_reference'] === null) {
+            $invalidProperties[] = "'document_reference' can't be null";
         }
         if ($this->container['filename'] === null) {
             $invalidProperties[] = "'filename' can't be null";
@@ -365,6 +375,33 @@ class GetDocumentContent200Response implements ModelInterface, ArrayAccess, \Jso
             throw new \InvalidArgumentException('non-nullable id cannot be null');
         }
         $this->container['id'] = $id;
+
+        return $this;
+    }
+
+    /**
+     * Gets document_reference
+     *
+     * @return string
+     */
+    public function getDocumentReference()
+    {
+        return $this->container['document_reference'];
+    }
+
+    /**
+     * Sets document_reference
+     *
+     * @param string $document_reference document_reference
+     *
+     * @return self
+     */
+    public function setDocumentReference($document_reference)
+    {
+        if (is_null($document_reference)) {
+            throw new \InvalidArgumentException('non-nullable document_reference cannot be null');
+        }
+        $this->container['document_reference'] = $document_reference;
 
         return $this;
     }

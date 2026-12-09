@@ -156,7 +156,7 @@ class DocumentsApi
      *
      * @throws \Dockflow\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Dockflow\Sdk\Model\CreateDocumentUploadUrl201Response|\Dockflow\Sdk\Model\CreateDocumentUploadUrl400Response
+     * @return \Dockflow\Sdk\Model\CreateDocumentUploadUrl201Response|string|\Dockflow\Sdk\Model\CreateDocumentUploadUrl400Response
      */
     public function createDocumentUploadUrl($document_upload_url_request, string $contentType = self::contentTypes['createDocumentUploadUrl'][0])
     {
@@ -174,7 +174,7 @@ class DocumentsApi
      *
      * @throws \Dockflow\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Dockflow\Sdk\Model\CreateDocumentUploadUrl201Response|\Dockflow\Sdk\Model\CreateDocumentUploadUrl400Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Dockflow\Sdk\Model\CreateDocumentUploadUrl201Response|string|\Dockflow\Sdk\Model\CreateDocumentUploadUrl400Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function createDocumentUploadUrlWithHttpInfo($document_upload_url_request, string $contentType = self::contentTypes['createDocumentUploadUrl'][0])
     {
@@ -208,6 +208,12 @@ class DocumentsApi
                 case 201:
                     return $this->handleResponseWithDataType(
                         '\Dockflow\Sdk\Model\CreateDocumentUploadUrl201Response',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        'string',
                         $request,
                         $response,
                     );
@@ -245,6 +251,14 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Dockflow\Sdk\Model\CreateDocumentUploadUrl201Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'string',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1914,7 +1928,7 @@ class DocumentsApi
      *
      * @throws \Dockflow\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return string|\Dockflow\Sdk\Model\GetDocument200ResponseDataInner|string|string
+     * @return string|string|\Dockflow\Sdk\Model\GetDocument200ResponseDataInner|string|string
      */
     public function updateDocument($reference, $document_update, string $contentType = self::contentTypes['updateDocument'][0])
     {
@@ -1933,7 +1947,7 @@ class DocumentsApi
      *
      * @throws \Dockflow\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of string|\Dockflow\Sdk\Model\GetDocument200ResponseDataInner|string|string, HTTP status code, HTTP response headers (array of strings)
+     * @return array of string|string|\Dockflow\Sdk\Model\GetDocument200ResponseDataInner|string|string, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateDocumentWithHttpInfo($reference, $document_update, string $contentType = self::contentTypes['updateDocument'][0])
     {
@@ -1970,19 +1984,25 @@ class DocumentsApi
                         $request,
                         $response,
                     );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        'string',
+                        $request,
+                        $response,
+                    );
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\Dockflow\Sdk\Model\GetDocument200ResponseDataInner',
                         $request,
                         $response,
                     );
-                case 400:
+                case 404:
                     return $this->handleResponseWithDataType(
                         'string',
                         $request,
                         $response,
                     );
-                case 404:
+                case 400:
                     return $this->handleResponseWithDataType(
                         'string',
                         $request,
@@ -2020,6 +2040,14 @@ class DocumentsApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'string',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -2028,7 +2056,7 @@ class DocumentsApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 400:
+                case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         'string',
@@ -2036,7 +2064,7 @@ class DocumentsApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 404:
+                case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         'string',
@@ -2263,7 +2291,7 @@ class DocumentsApi
      *
      * @throws \Dockflow\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Dockflow\Sdk\Model\UploadDocument202Response|string|\Dockflow\Sdk\Model\UploadDocument400Response
+     * @return \Dockflow\Sdk\Model\UploadDocument202Response|string|string|\Dockflow\Sdk\Model\UploadDocument400Response
      */
     public function uploadDocument($document_upload, string $contentType = self::contentTypes['uploadDocument'][0])
     {
@@ -2281,7 +2309,7 @@ class DocumentsApi
      *
      * @throws \Dockflow\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Dockflow\Sdk\Model\UploadDocument202Response|string|\Dockflow\Sdk\Model\UploadDocument400Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Dockflow\Sdk\Model\UploadDocument202Response|string|string|\Dockflow\Sdk\Model\UploadDocument400Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function uploadDocumentWithHttpInfo($document_upload, string $contentType = self::contentTypes['uploadDocument'][0])
     {
@@ -2319,6 +2347,12 @@ class DocumentsApi
                         $response,
                     );
                 case 500:
+                    return $this->handleResponseWithDataType(
+                        'string',
+                        $request,
+                        $response,
+                    );
+                case 409:
                     return $this->handleResponseWithDataType(
                         'string',
                         $request,
@@ -2363,6 +2397,14 @@ class DocumentsApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'string',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         'string',

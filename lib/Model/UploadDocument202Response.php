@@ -58,6 +58,7 @@ class UploadDocument202Response implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $openAPITypes = [
         'id' => 'int',
+        'document_reference' => 'string',
         'tradeflow_reference' => 'string',
         'document_type' => 'string',
         'filename' => 'string',
@@ -75,6 +76,7 @@ class UploadDocument202Response implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $openAPIFormats = [
         'id' => null,
+        'document_reference' => null,
         'tradeflow_reference' => null,
         'document_type' => null,
         'filename' => null,
@@ -90,6 +92,7 @@ class UploadDocument202Response implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static array $openAPINullables = [
         'id' => false,
+        'document_reference' => true,
         'tradeflow_reference' => true,
         'document_type' => true,
         'filename' => false,
@@ -185,6 +188,7 @@ class UploadDocument202Response implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $attributeMap = [
         'id' => 'id',
+        'document_reference' => 'document_reference',
         'tradeflow_reference' => 'tradeflow_reference',
         'document_type' => 'document_type',
         'filename' => 'filename',
@@ -200,6 +204,7 @@ class UploadDocument202Response implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $setters = [
         'id' => 'setId',
+        'document_reference' => 'setDocumentReference',
         'tradeflow_reference' => 'setTradeflowReference',
         'document_type' => 'setDocumentType',
         'filename' => 'setFilename',
@@ -215,6 +220,7 @@ class UploadDocument202Response implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $getters = [
         'id' => 'getId',
+        'document_reference' => 'getDocumentReference',
         'tradeflow_reference' => 'getTradeflowReference',
         'document_type' => 'getDocumentType',
         'filename' => 'getFilename',
@@ -281,6 +287,7 @@ class UploadDocument202Response implements ModelInterface, ArrayAccess, \JsonSer
     public function __construct(?array $data = null)
     {
         $this->setIfExists('id', $data ?? [], null);
+        $this->setIfExists('document_reference', $data ?? [], null);
         $this->setIfExists('tradeflow_reference', $data ?? [], null);
         $this->setIfExists('document_type', $data ?? [], null);
         $this->setIfExists('filename', $data ?? [], null);
@@ -318,6 +325,9 @@ class UploadDocument202Response implements ModelInterface, ArrayAccess, \JsonSer
 
         if ($this->container['id'] === null) {
             $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['document_reference'] === null && !$this->isNullableSetToNull('document_reference')) {
+            $invalidProperties[] = "'document_reference' is required";
         }
         if ($this->container['tradeflow_reference'] === null && !$this->isNullableSetToNull('tradeflow_reference')) {
             $invalidProperties[] = "'tradeflow_reference' is required";
@@ -375,6 +385,40 @@ class UploadDocument202Response implements ModelInterface, ArrayAccess, \JsonSer
             throw new \InvalidArgumentException('non-nullable id cannot be null');
         }
         $this->container['id'] = $id;
+
+        return $this;
+    }
+
+    /**
+     * Gets document_reference
+     *
+     * @return string|null
+     */
+    public function getDocumentReference()
+    {
+        return $this->container['document_reference'];
+    }
+
+    /**
+     * Sets document_reference
+     *
+     * @param string|null $document_reference document_reference
+     *
+     * @return self
+     */
+    public function setDocumentReference($document_reference)
+    {
+        if (is_null($document_reference)) {
+            array_push($this->openAPINullablesSetToNull, 'document_reference');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('document_reference', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['document_reference'] = $document_reference;
 
         return $this;
     }

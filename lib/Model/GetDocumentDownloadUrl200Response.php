@@ -58,6 +58,7 @@ class GetDocumentDownloadUrl200Response implements ModelInterface, ArrayAccess, 
      */
     protected static $openAPITypes = [
         'id' => 'int',
+        'document_reference' => 'string',
         'filename' => 'string',
         'download_url' => 'string',
         'expires_at' => 'string'
@@ -72,6 +73,7 @@ class GetDocumentDownloadUrl200Response implements ModelInterface, ArrayAccess, 
      */
     protected static $openAPIFormats = [
         'id' => null,
+        'document_reference' => null,
         'filename' => null,
         'download_url' => null,
         'expires_at' => null
@@ -84,6 +86,7 @@ class GetDocumentDownloadUrl200Response implements ModelInterface, ArrayAccess, 
      */
     protected static array $openAPINullables = [
         'id' => false,
+        'document_reference' => false,
         'filename' => false,
         'download_url' => false,
         'expires_at' => false
@@ -176,6 +179,7 @@ class GetDocumentDownloadUrl200Response implements ModelInterface, ArrayAccess, 
      */
     protected static $attributeMap = [
         'id' => 'id',
+        'document_reference' => 'document_reference',
         'filename' => 'filename',
         'download_url' => 'download_url',
         'expires_at' => 'expires_at'
@@ -188,6 +192,7 @@ class GetDocumentDownloadUrl200Response implements ModelInterface, ArrayAccess, 
      */
     protected static $setters = [
         'id' => 'setId',
+        'document_reference' => 'setDocumentReference',
         'filename' => 'setFilename',
         'download_url' => 'setDownloadUrl',
         'expires_at' => 'setExpiresAt'
@@ -200,6 +205,7 @@ class GetDocumentDownloadUrl200Response implements ModelInterface, ArrayAccess, 
      */
     protected static $getters = [
         'id' => 'getId',
+        'document_reference' => 'getDocumentReference',
         'filename' => 'getFilename',
         'download_url' => 'getDownloadUrl',
         'expires_at' => 'getExpiresAt'
@@ -263,6 +269,7 @@ class GetDocumentDownloadUrl200Response implements ModelInterface, ArrayAccess, 
     public function __construct(?array $data = null)
     {
         $this->setIfExists('id', $data ?? [], null);
+        $this->setIfExists('document_reference', $data ?? [], null);
         $this->setIfExists('filename', $data ?? [], null);
         $this->setIfExists('download_url', $data ?? [], null);
         $this->setIfExists('expires_at', $data ?? [], null);
@@ -297,6 +304,9 @@ class GetDocumentDownloadUrl200Response implements ModelInterface, ArrayAccess, 
 
         if ($this->container['id'] === null) {
             $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['document_reference'] === null) {
+            $invalidProperties[] = "'document_reference' can't be null";
         }
         if ($this->container['filename'] === null) {
             $invalidProperties[] = "'filename' can't be null";
@@ -345,6 +355,33 @@ class GetDocumentDownloadUrl200Response implements ModelInterface, ArrayAccess, 
             throw new \InvalidArgumentException('non-nullable id cannot be null');
         }
         $this->container['id'] = $id;
+
+        return $this;
+    }
+
+    /**
+     * Gets document_reference
+     *
+     * @return string
+     */
+    public function getDocumentReference()
+    {
+        return $this->container['document_reference'];
+    }
+
+    /**
+     * Sets document_reference
+     *
+     * @param string $document_reference document_reference
+     *
+     * @return self
+     */
+    public function setDocumentReference($document_reference)
+    {
+        if (is_null($document_reference)) {
+            throw new \InvalidArgumentException('non-nullable document_reference cannot be null');
+        }
+        $this->container['document_reference'] = $document_reference;
 
         return $this;
     }

@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** |  |
+**document_reference** | **string** |  |
 **tradeflow_reference** | **string** |  |
 **document_type** | **string** |  |
 **filename** | **string** |  |

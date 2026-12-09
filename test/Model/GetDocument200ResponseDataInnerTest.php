@@ -89,6 +89,15 @@ class GetDocument200ResponseDataInnerTest extends TestCase
     }
 
     /**
+     * Test attribute "document_reference"
+     */
+    public function testPropertyDocumentReference()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "name"
      */
     public function testPropertyName()

@@ -58,6 +58,7 @@ class DocumentUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
+        'document_reference' => 'string',
         'document_filename' => 'string',
         'document_type' => 'string',
         'container_reference' => 'string'
@@ -71,6 +72,7 @@ class DocumentUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'document_reference' => null,
         'document_filename' => null,
         'document_type' => null,
         'container_reference' => null
@@ -82,6 +84,7 @@ class DocumentUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'document_reference' => false,
         'document_filename' => false,
         'document_type' => false,
         'container_reference' => false
@@ -173,6 +176,7 @@ class DocumentUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
+        'document_reference' => 'document_reference',
         'document_filename' => 'document_filename',
         'document_type' => 'document_type',
         'container_reference' => 'container_reference'
@@ -184,6 +188,7 @@ class DocumentUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
+        'document_reference' => 'setDocumentReference',
         'document_filename' => 'setDocumentFilename',
         'document_type' => 'setDocumentType',
         'container_reference' => 'setContainerReference'
@@ -195,6 +200,7 @@ class DocumentUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
+        'document_reference' => 'getDocumentReference',
         'document_filename' => 'getDocumentFilename',
         'document_type' => 'getDocumentType',
         'container_reference' => 'getContainerReference'
@@ -257,6 +263,7 @@ class DocumentUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('document_reference', $data ?? [], null);
         $this->setIfExists('document_filename', $data ?? [], null);
         $this->setIfExists('document_type', $data ?? [], null);
         $this->setIfExists('container_reference', $data ?? [], null);
@@ -289,6 +296,18 @@ class DocumentUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        if (!is_null($this->container['document_reference']) && (mb_strlen($this->container['document_reference']) > 255)) {
+            $invalidProperties[] = "invalid value for 'document_reference', the character length must be smaller than or equal to 255.";
+        }
+
+        if (!is_null($this->container['document_reference']) && (mb_strlen($this->container['document_reference']) < 1)) {
+            $invalidProperties[] = "invalid value for 'document_reference', the character length must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['document_reference']) && !preg_match("/^(?!\\d+$)(?!\\.{1,2}$)(?!\\s)(?![\\s\\S]*\\s$)[^\/]+$/", $this->container['document_reference'])) {
+            $invalidProperties[] = "invalid value for 'document_reference', must be conform to the pattern /^(?!\\d+$)(?!\\.{1,2}$)(?!\\s)(?![\\s\\S]*\\s$)[^\/]+$/.";
+        }
+
         return $invalidProperties;
     }
 
@@ -303,6 +322,43 @@ class DocumentUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets document_reference
+     *
+     * @return string|null
+     */
+    public function getDocumentReference()
+    {
+        return $this->container['document_reference'];
+    }
+
+    /**
+     * Sets document_reference
+     *
+     * @param string|null $document_reference Changes your document_reference for this document. Other accounts keep their own.
+     *
+     * @return self
+     */
+    public function setDocumentReference($document_reference)
+    {
+        if (is_null($document_reference)) {
+            throw new \InvalidArgumentException('non-nullable document_reference cannot be null');
+        }
+        if ((mb_strlen($document_reference) > 255)) {
+            throw new \InvalidArgumentException('invalid length for $document_reference when calling DocumentUpdate., must be smaller than or equal to 255.');
+        }
+        if ((mb_strlen($document_reference) < 1)) {
+            throw new \InvalidArgumentException('invalid length for $document_reference when calling DocumentUpdate., must be bigger than or equal to 1.');
+        }
+        if ((!preg_match("/^(?!\\d+$)(?!\\.{1,2}$)(?!\\s)(?![\\s\\S]*\\s$)[^\/]+$/", ObjectSerializer::toString($document_reference)))) {
+            throw new \InvalidArgumentException("invalid value for \$document_reference when calling DocumentUpdate., must conform to the pattern /^(?!\\d+$)(?!\\.{1,2}$)(?!\\s)(?![\\s\\S]*\\s$)[^\/]+$/.");
+        }
+
+        $this->container['document_reference'] = $document_reference;
+
+        return $this;
+    }
 
     /**
      * Gets document_filename

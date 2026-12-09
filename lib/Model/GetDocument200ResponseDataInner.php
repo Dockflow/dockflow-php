@@ -58,6 +58,7 @@ class GetDocument200ResponseDataInner implements ModelInterface, ArrayAccess, \J
      */
     protected static $openAPITypes = [
         'id' => 'int',
+        'document_reference' => 'string',
         'name' => 'string',
         'filetype' => 'string',
         'input_name' => 'string',
@@ -77,6 +78,7 @@ class GetDocument200ResponseDataInner implements ModelInterface, ArrayAccess, \J
      */
     protected static $openAPIFormats = [
         'id' => null,
+        'document_reference' => null,
         'name' => null,
         'filetype' => null,
         'input_name' => null,
@@ -94,6 +96,7 @@ class GetDocument200ResponseDataInner implements ModelInterface, ArrayAccess, \J
      */
     protected static array $openAPINullables = [
         'id' => false,
+        'document_reference' => false,
         'name' => false,
         'filetype' => false,
         'input_name' => true,
@@ -191,6 +194,7 @@ class GetDocument200ResponseDataInner implements ModelInterface, ArrayAccess, \J
      */
     protected static $attributeMap = [
         'id' => 'id',
+        'document_reference' => 'document_reference',
         'name' => 'name',
         'filetype' => 'filetype',
         'input_name' => 'input_name',
@@ -208,6 +212,7 @@ class GetDocument200ResponseDataInner implements ModelInterface, ArrayAccess, \J
      */
     protected static $setters = [
         'id' => 'setId',
+        'document_reference' => 'setDocumentReference',
         'name' => 'setName',
         'filetype' => 'setFiletype',
         'input_name' => 'setInputName',
@@ -225,6 +230,7 @@ class GetDocument200ResponseDataInner implements ModelInterface, ArrayAccess, \J
      */
     protected static $getters = [
         'id' => 'getId',
+        'document_reference' => 'getDocumentReference',
         'name' => 'getName',
         'filetype' => 'getFiletype',
         'input_name' => 'getInputName',
@@ -293,6 +299,7 @@ class GetDocument200ResponseDataInner implements ModelInterface, ArrayAccess, \J
     public function __construct(?array $data = null)
     {
         $this->setIfExists('id', $data ?? [], null);
+        $this->setIfExists('document_reference', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('filetype', $data ?? [], null);
         $this->setIfExists('input_name', $data ?? [], null);
@@ -332,6 +339,9 @@ class GetDocument200ResponseDataInner implements ModelInterface, ArrayAccess, \J
 
         if ($this->container['id'] === null) {
             $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['document_reference'] === null) {
+            $invalidProperties[] = "'document_reference' can't be null";
         }
         if ($this->container['name'] === null) {
             $invalidProperties[] = "'name' can't be null";
@@ -395,6 +405,33 @@ class GetDocument200ResponseDataInner implements ModelInterface, ArrayAccess, \J
             throw new \InvalidArgumentException('non-nullable id cannot be null');
         }
         $this->container['id'] = $id;
+
+        return $this;
+    }
+
+    /**
+     * Gets document_reference
+     *
+     * @return string
+     */
+    public function getDocumentReference()
+    {
+        return $this->container['document_reference'];
+    }
+
+    /**
+     * Sets document_reference
+     *
+     * @param string $document_reference document_reference
+     *
+     * @return self
+     */
+    public function setDocumentReference($document_reference)
+    {
+        if (is_null($document_reference)) {
+            throw new \InvalidArgumentException('non-nullable document_reference cannot be null');
+        }
+        $this->container['document_reference'] = $document_reference;
 
         return $this;
     }

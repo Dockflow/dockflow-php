@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** |  |
+**document_reference** | **string** |  |
 **name** | **string** |  |
 **filetype** | **string** |  |
 **input_name** | **string** |  |
