@@ -39,6 +39,7 @@ docs/Model/UpstreamRecord.md
 docs/Model/UpstreamRecordAdditionalReferences.md
 docs/Model/UpstreamRecordContainersInner.md
 docs/Model/UpstreamRecordContainersInnerExpectedDischargeEventDateExtended.md
+docs/Model/UpstreamRecordContainersInnerExportMrn.md
 docs/Model/UpstreamRecordContainersInnerGoods.md
 docs/Model/UpstreamRecordContainersInnerGoodsItemsInner.md
 docs/Model/UpstreamRecordContainersInnerInvolvedParties.md
@@ -100,6 +101,7 @@ lib/Model/UpstreamRecord.php
 lib/Model/UpstreamRecordAdditionalReferences.php
 lib/Model/UpstreamRecordContainersInner.php
 lib/Model/UpstreamRecordContainersInnerExpectedDischargeEventDateExtended.php
+lib/Model/UpstreamRecordContainersInnerExportMrn.php
 lib/Model/UpstreamRecordContainersInnerGoods.php
 lib/Model/UpstreamRecordContainersInnerGoodsItemsInner.php
 lib/Model/UpstreamRecordContainersInnerInvolvedParties.php
@@ -155,6 +157,7 @@ test/Model/UploadDocument202ResponseTest.php
 test/Model/UploadDocument400ResponseTest.php
 test/Model/UpstreamRecordAdditionalReferencesTest.php
 test/Model/UpstreamRecordContainersInnerExpectedDischargeEventDateExtendedTest.php
+test/Model/UpstreamRecordContainersInnerExportMrnTest.php
 test/Model/UpstreamRecordContainersInnerGoodsItemsInnerTest.php
 test/Model/UpstreamRecordContainersInnerGoodsTest.php
 test/Model/UpstreamRecordContainersInnerInvolvedPartiesNominatedInlandOperatorIdentifiersTest.php

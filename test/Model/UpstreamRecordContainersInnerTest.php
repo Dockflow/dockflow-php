@@ -116,6 +116,15 @@ class UpstreamRecordContainersInnerTest extends TestCase
     }
 
     /**
+     * Test attribute "export_mrn"
+     */
+    public function testPropertyExportMrn()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "created_at"
      */
     public function testPropertyCreatedAt()

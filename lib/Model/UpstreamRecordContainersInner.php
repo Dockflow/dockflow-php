@@ -61,6 +61,7 @@ class UpstreamRecordContainersInner implements ModelInterface, ArrayAccess, \Jso
         'expected_discharge_event_date_extended' => '\Dockflow\Sdk\Model\UpstreamRecordContainersInnerExpectedDischargeEventDateExtended',
         'goods' => '\Dockflow\Sdk\Model\UpstreamRecordContainersInnerGoods',
         'involved_parties' => '\Dockflow\Sdk\Model\UpstreamRecordContainersInnerInvolvedParties',
+        'export_mrn' => '\Dockflow\Sdk\Model\UpstreamRecordContainersInnerExportMrn',
         'created_at' => '\DateTime',
         'custom_properties' => '\Dockflow\Sdk\Model\UpstreamRecordCustomPropertiesInner[]'
     ];
@@ -77,6 +78,7 @@ class UpstreamRecordContainersInner implements ModelInterface, ArrayAccess, \Jso
         'expected_discharge_event_date_extended' => null,
         'goods' => null,
         'involved_parties' => null,
+        'export_mrn' => null,
         'created_at' => 'date-time',
         'custom_properties' => null
     ];
@@ -91,6 +93,7 @@ class UpstreamRecordContainersInner implements ModelInterface, ArrayAccess, \Jso
         'expected_discharge_event_date_extended' => true,
         'goods' => true,
         'involved_parties' => true,
+        'export_mrn' => true,
         'created_at' => true,
         'custom_properties' => false
     ];
@@ -185,6 +188,7 @@ class UpstreamRecordContainersInner implements ModelInterface, ArrayAccess, \Jso
         'expected_discharge_event_date_extended' => 'expected_discharge_event_date_extended',
         'goods' => 'goods',
         'involved_parties' => 'involved_parties',
+        'export_mrn' => 'export_mrn',
         'created_at' => 'created_at',
         'custom_properties' => 'custom_properties'
     ];
@@ -199,6 +203,7 @@ class UpstreamRecordContainersInner implements ModelInterface, ArrayAccess, \Jso
         'expected_discharge_event_date_extended' => 'setExpectedDischargeEventDateExtended',
         'goods' => 'setGoods',
         'involved_parties' => 'setInvolvedParties',
+        'export_mrn' => 'setExportMrn',
         'created_at' => 'setCreatedAt',
         'custom_properties' => 'setCustomProperties'
     ];
@@ -213,6 +218,7 @@ class UpstreamRecordContainersInner implements ModelInterface, ArrayAccess, \Jso
         'expected_discharge_event_date_extended' => 'getExpectedDischargeEventDateExtended',
         'goods' => 'getGoods',
         'involved_parties' => 'getInvolvedParties',
+        'export_mrn' => 'getExportMrn',
         'created_at' => 'getCreatedAt',
         'custom_properties' => 'getCustomProperties'
     ];
@@ -278,6 +284,7 @@ class UpstreamRecordContainersInner implements ModelInterface, ArrayAccess, \Jso
         $this->setIfExists('expected_discharge_event_date_extended', $data ?? [], null);
         $this->setIfExists('goods', $data ?? [], null);
         $this->setIfExists('involved_parties', $data ?? [], null);
+        $this->setIfExists('export_mrn', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('custom_properties', $data ?? [], null);
     }
@@ -456,6 +463,40 @@ class UpstreamRecordContainersInner implements ModelInterface, ArrayAccess, \Jso
             }
         }
         $this->container['involved_parties'] = $involved_parties;
+
+        return $this;
+    }
+
+    /**
+     * Gets export_mrn
+     *
+     * @return \Dockflow\Sdk\Model\UpstreamRecordContainersInnerExportMrn|null
+     */
+    public function getExportMrn()
+    {
+        return $this->container['export_mrn'];
+    }
+
+    /**
+     * Sets export_mrn
+     *
+     * @param \Dockflow\Sdk\Model\UpstreamRecordContainersInnerExportMrn|null $export_mrn export_mrn
+     *
+     * @return self
+     */
+    public function setExportMrn($export_mrn)
+    {
+        if (is_null($export_mrn)) {
+            array_push($this->openAPINullablesSetToNull, 'export_mrn');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('export_mrn', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['export_mrn'] = $export_mrn;
 
         return $this;
     }
