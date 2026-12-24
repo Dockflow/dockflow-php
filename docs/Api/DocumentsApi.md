@@ -41,7 +41,7 @@ $apiInstance = new Dockflow\Sdk\Api\DocumentsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$document_upload_url_request = new \Dockflow\Sdk\Model\DocumentUploadUrlRequest(); // \Dockflow\Sdk\Model\DocumentUploadUrlRequest
+$document_upload_url_request = {"tradeflow_reference":"PO4564268","document_reference":"INV-4564268","document_extension":"pdf","document_type":"INV","document_filename":"Invoice 4564268"}; // \Dockflow\Sdk\Model\DocumentUploadUrlRequest
 
 try {
     $result = $apiInstance->createDocumentUploadUrl($document_upload_url_request);
@@ -99,7 +99,7 @@ $apiInstance = new Dockflow\Sdk\Api\DocumentsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$reference = 'reference_example'; // string
+$reference = INV-4564268; // string
 
 try {
     $apiInstance->deleteDocument($reference);
@@ -156,7 +156,7 @@ $apiInstance = new Dockflow\Sdk\Api\DocumentsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$reference = 'reference_example'; // string
+$reference = PO4564268; // string
 
 try {
     $result = $apiInstance->getDocument($reference);
@@ -214,7 +214,7 @@ $apiInstance = new Dockflow\Sdk\Api\DocumentsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$reference = 'reference_example'; // string
+$reference = INV-4564268; // string
 
 try {
     $result = $apiInstance->getDocumentContent($reference);
@@ -272,7 +272,7 @@ $apiInstance = new Dockflow\Sdk\Api\DocumentsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$reference = 'reference_example'; // string
+$reference = INV-4564268; // string
 
 try {
     $result = $apiInstance->getDocumentDownloadUrl($reference);
@@ -385,8 +385,8 @@ $apiInstance = new Dockflow\Sdk\Api\DocumentsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$reference = 'reference_example'; // string
-$document_update = new \Dockflow\Sdk\Model\DocumentUpdate(); // \Dockflow\Sdk\Model\DocumentUpdate
+$reference = INV-4564268; // string
+$document_update = {"document_type":"INV","document_filename":"Invoice 4564268"}; // \Dockflow\Sdk\Model\DocumentUpdate
 
 try {
     $result = $apiInstance->updateDocument($reference, $document_update);
@@ -428,6 +428,8 @@ uploadDocument($document_upload): \Dockflow\Sdk\Model\UploadDocument202Response
 
 Upload a document to a tradeflow
 
+Safe to retry. A `document_reference` you already used answers 409 and stores nothing. Without one, sending the same file with the same details again returns the document already stored.
+
 ### Example
 
 ```php
@@ -445,7 +447,7 @@ $apiInstance = new Dockflow\Sdk\Api\DocumentsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$document_upload = new \Dockflow\Sdk\Model\DocumentUpload(); // \Dockflow\Sdk\Model\DocumentUpload
+$document_upload = {"tradeflow_reference":"PO4564268","document_reference":"INV-4564268","document_extension":"pdf","document_payload_base64":"JVBERi0xLjQK","document_type":"INV","document_filename":"Invoice 4564268"}; // \Dockflow\Sdk\Model\DocumentUpload
 
 try {
     $result = $apiInstance->uploadDocument($document_upload);

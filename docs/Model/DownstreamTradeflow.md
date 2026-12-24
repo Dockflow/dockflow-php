@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **bill_of_lading_references_complete** | **bool** | When true, bills of lading not listed are removed. | [optional]
 **booking_reference** | [**\Dockflow\Sdk\Model\DownstreamTradeflowBookingReference**](DownstreamTradeflowBookingReference.md) |  | [optional]
 **booking_references_complete** | **bool** | When true, bookings not listed are removed. | [optional]
-**active** | **bool** | Set to false to deactivate the tradeflow. | [optional]
+**active** | **bool** | false deactivates the tradeflow, true reactivates it. Omitted: a new message can reactivate a deactivated tradeflow whose arrival is still ahead, or that was created in the last two months. | [optional]
 **carrier_name** | **string** |  | [optional]
 **carrier_scac** | **string** | Carrier SCAC. A hint for which carrier to ask first; other carriers are still tried. | [optional]
 **customer_name** | **string** | Adds one partner with the role customer. | [optional]

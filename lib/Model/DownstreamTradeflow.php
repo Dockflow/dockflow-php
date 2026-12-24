@@ -691,7 +691,7 @@ class DownstreamTradeflow implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets active
      *
-     * @param bool|null $active Set to false to deactivate the tradeflow.
+     * @param bool|null $active false deactivates the tradeflow, true reactivates it. Omitted: a new message can reactivate a deactivated tradeflow whose arrival is still ahead, or that was created in the last two months.
      *
      * @return self
      */

@@ -18,6 +18,8 @@ createTradeflows($downstream_tradeflow): \Dockflow\Sdk\Model\CreateTradeflows202
 
 Upsert tradeflows
 
+Safe to retry: a `tradeflow_reference` that already exists is updated, not created again.
+
 ### Example
 
 ```php
@@ -35,7 +37,7 @@ $apiInstance = new Dockflow\Sdk\Api\TradeflowsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$downstream_tradeflow = array(new \Dockflow\Sdk\Model\DownstreamTradeflow()); // \Dockflow\Sdk\Model\DownstreamTradeflow[]
+$downstream_tradeflow = {"tradeflow_reference":"PO4564268","container_reference":["CSQU3054383"],"bill_of_lading_reference":"MAEU250000001","port_of_loading":"BEANR","port_of_discharge":"USLAX"}; // \Dockflow\Sdk\Model\DownstreamTradeflow[]
 
 try {
     $result = $apiInstance->createTradeflows($downstream_tradeflow);
@@ -76,6 +78,8 @@ deleteTradeflow($tradeflow_reference, $confirm, $hard): string
 
 Delete a tradeflow
 
+By default the tradeflow is only deactivated: post it again with `active` true to undo that. With `hard=true` it cannot be undone. Repeating a delete is safe.
+
 ### Example
 
 ```php
@@ -93,7 +97,7 @@ $apiInstance = new Dockflow\Sdk\Api\TradeflowsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$tradeflow_reference = 'tradeflow_reference_example'; // string
+$tradeflow_reference = PO4564268; // string
 $confirm = 'confirm_example'; // string
 $hard = True; // bool | true deletes the tradeflow permanently. Default: it is deactivated.
 

@@ -34,7 +34,7 @@ $apiInstance = new Dockflow\Sdk\Api\UpstreamApi(
     new GuzzleHttp\Client(),
     $config
 );
-$since = 'since_example'; // string | Only tradeflows changed after this ISO 8601 timestamp (exclusive), with an offset. Without since, cursor, tradeflow or container: the last 15 minutes.
+$since = 2026-09-23T11:45:00+00:00; // string | Only tradeflows changed after this ISO 8601 timestamp (exclusive), with an offset. Without since, cursor, tradeflow or container: the last 15 minutes.
 $tradeflow = 'tradeflow_example'; // string | Your tradeflow reference. Returns that tradeflow regardless of when it changed.
 $container = 'container_example'; // string | A container number. Returns its tradeflows regardless of when they changed.
 $category = 'category_example'; // string | Keep only events of this category: MILESTONE, SHIPMENT or LOCATION.
