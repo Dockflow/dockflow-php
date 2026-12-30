@@ -50,6 +50,7 @@ docs/Model/UpstreamRecordDataQuality.md
 docs/Model/UpstreamRecordMetadata.md
 docs/Model/UpstreamRecordPartnersInner.md
 docs/Model/UpstreamRecordShipment.md
+docs/Model/UpstreamRecordShipmentCutoffsInner.md
 docs/Model/UpstreamRecordShipmentPortOfDischargeTerminal.md
 docs/Model/WidgetContainer.md
 docs/Model/WidgetCountry.md
@@ -112,6 +113,7 @@ lib/Model/UpstreamRecordDataQuality.php
 lib/Model/UpstreamRecordMetadata.php
 lib/Model/UpstreamRecordPartnersInner.php
 lib/Model/UpstreamRecordShipment.php
+lib/Model/UpstreamRecordShipmentCutoffsInner.php
 lib/Model/UpstreamRecordShipmentPortOfDischargeTerminal.php
 lib/Model/WidgetContainer.php
 lib/Model/WidgetCountry.php
@@ -168,6 +170,7 @@ test/Model/UpstreamRecordCustomPropertiesInnerTest.php
 test/Model/UpstreamRecordDataQualityTest.php
 test/Model/UpstreamRecordMetadataTest.php
 test/Model/UpstreamRecordPartnersInnerTest.php
+test/Model/UpstreamRecordShipmentCutoffsInnerTest.php
 test/Model/UpstreamRecordShipmentPortOfDischargeTerminalTest.php
 test/Model/UpstreamRecordShipmentTest.php
 test/Model/UpstreamRecordTest.php

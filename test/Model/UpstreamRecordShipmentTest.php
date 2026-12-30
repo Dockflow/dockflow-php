@@ -80,6 +80,15 @@ class UpstreamRecordShipmentTest extends TestCase
     }
 
     /**
+     * Test attribute "cutoffs"
+     */
+    public function testPropertyCutoffs()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "port_of_discharge_terminal"
      */
     public function testPropertyPortOfDischargeTerminal()

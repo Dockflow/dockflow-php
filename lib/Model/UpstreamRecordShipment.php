@@ -57,6 +57,7 @@ class UpstreamRecordShipment implements ModelInterface, ArrayAccess, \JsonSerial
      * @var string[]
      */
     protected static $openAPITypes = [
+        'cutoffs' => '\Dockflow\Sdk\Model\UpstreamRecordShipmentCutoffsInner[]',
         'port_of_discharge_terminal' => '\Dockflow\Sdk\Model\UpstreamRecordShipmentPortOfDischargeTerminal',
         'vessel_departure_at_pod_event_date' => '\DateTime',
         'vessel_departure_at_pod_event_date_extended' => '\Dockflow\Sdk\Model\UpstreamRecordContainersInnerExpectedDischargeEventDateExtended'
@@ -70,6 +71,7 @@ class UpstreamRecordShipment implements ModelInterface, ArrayAccess, \JsonSerial
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'cutoffs' => null,
         'port_of_discharge_terminal' => null,
         'vessel_departure_at_pod_event_date' => 'date-time',
         'vessel_departure_at_pod_event_date_extended' => null
@@ -81,6 +83,7 @@ class UpstreamRecordShipment implements ModelInterface, ArrayAccess, \JsonSerial
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'cutoffs' => false,
         'port_of_discharge_terminal' => true,
         'vessel_departure_at_pod_event_date' => true,
         'vessel_departure_at_pod_event_date_extended' => true
@@ -172,6 +175,7 @@ class UpstreamRecordShipment implements ModelInterface, ArrayAccess, \JsonSerial
      * @var string[]
      */
     protected static $attributeMap = [
+        'cutoffs' => 'cutoffs',
         'port_of_discharge_terminal' => 'port_of_discharge_terminal',
         'vessel_departure_at_pod_event_date' => 'vessel_departure_at_pod_event_date',
         'vessel_departure_at_pod_event_date_extended' => 'vessel_departure_at_pod_event_date_extended'
@@ -183,6 +187,7 @@ class UpstreamRecordShipment implements ModelInterface, ArrayAccess, \JsonSerial
      * @var string[]
      */
     protected static $setters = [
+        'cutoffs' => 'setCutoffs',
         'port_of_discharge_terminal' => 'setPortOfDischargeTerminal',
         'vessel_departure_at_pod_event_date' => 'setVesselDepartureAtPodEventDate',
         'vessel_departure_at_pod_event_date_extended' => 'setVesselDepartureAtPodEventDateExtended'
@@ -194,6 +199,7 @@ class UpstreamRecordShipment implements ModelInterface, ArrayAccess, \JsonSerial
      * @var string[]
      */
     protected static $getters = [
+        'cutoffs' => 'getCutoffs',
         'port_of_discharge_terminal' => 'getPortOfDischargeTerminal',
         'vessel_departure_at_pod_event_date' => 'getVesselDepartureAtPodEventDate',
         'vessel_departure_at_pod_event_date_extended' => 'getVesselDepartureAtPodEventDateExtended'
@@ -256,6 +262,7 @@ class UpstreamRecordShipment implements ModelInterface, ArrayAccess, \JsonSerial
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('cutoffs', $data ?? [], null);
         $this->setIfExists('port_of_discharge_terminal', $data ?? [], null);
         $this->setIfExists('vessel_departure_at_pod_event_date', $data ?? [], null);
         $this->setIfExists('vessel_departure_at_pod_event_date_extended', $data ?? [], null);
@@ -302,6 +309,33 @@ class UpstreamRecordShipment implements ModelInterface, ArrayAccess, \JsonSerial
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets cutoffs
+     *
+     * @return \Dockflow\Sdk\Model\UpstreamRecordShipmentCutoffsInner[]|null
+     */
+    public function getCutoffs()
+    {
+        return $this->container['cutoffs'];
+    }
+
+    /**
+     * Sets cutoffs
+     *
+     * @param \Dockflow\Sdk\Model\UpstreamRecordShipmentCutoffsInner[]|null $cutoffs Cut-offs and openings that carriers published for the port of loading, earliest first; empty when none are known.
+     *
+     * @return self
+     */
+    public function setCutoffs($cutoffs)
+    {
+        if (is_null($cutoffs)) {
+            throw new \InvalidArgumentException('non-nullable cutoffs cannot be null');
+        }
+        $this->container['cutoffs'] = $cutoffs;
+
+        return $this;
+    }
 
     /**
      * Gets port_of_discharge_terminal
