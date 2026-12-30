@@ -907,7 +907,7 @@ class DownstreamTradeflow implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets lead_contact
      *
-     * @param string|null $lead_contact Email or full name of an existing user in your organisation. Ignored when no user matches.
+     * @param string|null $lead_contact Email, full name or saved initials of an existing user in your organisation. Ignored when no user matches.
      *
      * @return self
      */

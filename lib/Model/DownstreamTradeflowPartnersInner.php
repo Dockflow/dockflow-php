@@ -407,7 +407,7 @@ class DownstreamTradeflowPartnersInner implements ModelInterface, ArrayAccess, \
     /**
      * Sets lead_contact
      *
-     * @param string|null $lead_contact Email or full name of an existing user at the partner.
+     * @param string|null $lead_contact Email, full name or saved initials of an existing user at the partner.
      *
      * @return self
      */

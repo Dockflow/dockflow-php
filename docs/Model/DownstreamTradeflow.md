@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **partners** | [**\Dockflow\Sdk\Model\DownstreamTradeflowPartnersInner[]**](DownstreamTradeflowPartnersInner.md) |  | [optional]
 **partners_complete** | **bool** | When true, partners not listed are removed. | [optional]
 **team_name** | **string** | Name of an existing team. Ignored when no team matches. | [optional]
-**lead_contact** | **string** | Email or full name of an existing user in your organisation. Ignored when no user matches. | [optional]
+**lead_contact** | **string** | Email, full name or saved initials of an existing user in your organisation. Ignored when no user matches. | [optional]
 **port_of_loading** | **string** | 5-character UN/LOCODE. | [optional]
 **port_of_discharge** | **string** | 5-character UN/LOCODE. | [optional]
 **estimated_time_of_departure** | **\DateTime** |  | [optional]
