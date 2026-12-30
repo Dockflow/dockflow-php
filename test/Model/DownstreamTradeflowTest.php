@@ -224,6 +224,15 @@ class DownstreamTradeflowTest extends TestCase
     }
 
     /**
+     * Test attribute "lead_contacts"
+     */
+    public function testPropertyLeadContacts()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "port_of_loading"
      */
     public function testPropertyPortOfLoading()

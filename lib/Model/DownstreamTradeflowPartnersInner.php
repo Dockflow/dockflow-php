@@ -60,7 +60,8 @@ class DownstreamTradeflowPartnersInner implements ModelInterface, ArrayAccess, \
         'name' => 'string',
         'role' => 'string',
         'reference' => 'string',
-        'lead_contact' => 'string'
+        'lead_contact' => 'string',
+        'lead_contacts' => 'string[]'
     ];
 
     /**
@@ -74,7 +75,8 @@ class DownstreamTradeflowPartnersInner implements ModelInterface, ArrayAccess, \
         'name' => null,
         'role' => null,
         'reference' => null,
-        'lead_contact' => null
+        'lead_contact' => null,
+        'lead_contacts' => null
     ];
 
     /**
@@ -86,7 +88,8 @@ class DownstreamTradeflowPartnersInner implements ModelInterface, ArrayAccess, \
         'name' => false,
         'role' => false,
         'reference' => false,
-        'lead_contact' => false
+        'lead_contact' => false,
+        'lead_contacts' => false
     ];
 
     /**
@@ -178,7 +181,8 @@ class DownstreamTradeflowPartnersInner implements ModelInterface, ArrayAccess, \
         'name' => 'name',
         'role' => 'role',
         'reference' => 'reference',
-        'lead_contact' => 'lead_contact'
+        'lead_contact' => 'lead_contact',
+        'lead_contacts' => 'lead_contacts'
     ];
 
     /**
@@ -190,7 +194,8 @@ class DownstreamTradeflowPartnersInner implements ModelInterface, ArrayAccess, \
         'name' => 'setName',
         'role' => 'setRole',
         'reference' => 'setReference',
-        'lead_contact' => 'setLeadContact'
+        'lead_contact' => 'setLeadContact',
+        'lead_contacts' => 'setLeadContacts'
     ];
 
     /**
@@ -202,7 +207,8 @@ class DownstreamTradeflowPartnersInner implements ModelInterface, ArrayAccess, \
         'name' => 'getName',
         'role' => 'getRole',
         'reference' => 'getReference',
-        'lead_contact' => 'getLeadContact'
+        'lead_contact' => 'getLeadContact',
+        'lead_contacts' => 'getLeadContacts'
     ];
 
     /**
@@ -266,6 +272,7 @@ class DownstreamTradeflowPartnersInner implements ModelInterface, ArrayAccess, \
         $this->setIfExists('role', $data ?? [], null);
         $this->setIfExists('reference', $data ?? [], null);
         $this->setIfExists('lead_contact', $data ?? [], null);
+        $this->setIfExists('lead_contacts', $data ?? [], null);
     }
 
     /**
@@ -417,6 +424,33 @@ class DownstreamTradeflowPartnersInner implements ModelInterface, ArrayAccess, \
             throw new \InvalidArgumentException('non-nullable lead_contact cannot be null');
         }
         $this->container['lead_contact'] = $lead_contact;
+
+        return $this;
+    }
+
+    /**
+     * Gets lead_contacts
+     *
+     * @return string[]|null
+     */
+    public function getLeadContacts()
+    {
+        return $this->container['lead_contacts'];
+    }
+
+    /**
+     * Sets lead_contacts
+     *
+     * @param string[]|null $lead_contacts Several people at the partner, each as in `lead_contact`. Can be sent together with `lead_contact`, which then counts as the first.
+     *
+     * @return self
+     */
+    public function setLeadContacts($lead_contacts)
+    {
+        if (is_null($lead_contacts)) {
+            throw new \InvalidArgumentException('non-nullable lead_contacts cannot be null');
+        }
+        $this->container['lead_contacts'] = $lead_contacts;
 
         return $this;
     }

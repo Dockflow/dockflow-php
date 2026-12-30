@@ -74,6 +74,7 @@ class DownstreamTradeflow implements ModelInterface, ArrayAccess, \JsonSerializa
         'partners_complete' => 'bool',
         'team_name' => 'string',
         'lead_contact' => 'string',
+        'lead_contacts' => 'string[]',
         'port_of_loading' => 'string',
         'port_of_discharge' => 'string',
         'estimated_time_of_departure' => '\DateTime',
@@ -113,6 +114,7 @@ class DownstreamTradeflow implements ModelInterface, ArrayAccess, \JsonSerializa
         'partners_complete' => null,
         'team_name' => null,
         'lead_contact' => null,
+        'lead_contacts' => null,
         'port_of_loading' => null,
         'port_of_discharge' => null,
         'estimated_time_of_departure' => 'date-time',
@@ -150,6 +152,7 @@ class DownstreamTradeflow implements ModelInterface, ArrayAccess, \JsonSerializa
         'partners_complete' => false,
         'team_name' => false,
         'lead_contact' => false,
+        'lead_contacts' => false,
         'port_of_loading' => false,
         'port_of_discharge' => false,
         'estimated_time_of_departure' => false,
@@ -267,6 +270,7 @@ class DownstreamTradeflow implements ModelInterface, ArrayAccess, \JsonSerializa
         'partners_complete' => 'partners_complete',
         'team_name' => 'team_name',
         'lead_contact' => 'lead_contact',
+        'lead_contacts' => 'lead_contacts',
         'port_of_loading' => 'port_of_loading',
         'port_of_discharge' => 'port_of_discharge',
         'estimated_time_of_departure' => 'estimated_time_of_departure',
@@ -304,6 +308,7 @@ class DownstreamTradeflow implements ModelInterface, ArrayAccess, \JsonSerializa
         'partners_complete' => 'setPartnersComplete',
         'team_name' => 'setTeamName',
         'lead_contact' => 'setLeadContact',
+        'lead_contacts' => 'setLeadContacts',
         'port_of_loading' => 'setPortOfLoading',
         'port_of_discharge' => 'setPortOfDischarge',
         'estimated_time_of_departure' => 'setEstimatedTimeOfDeparture',
@@ -341,6 +346,7 @@ class DownstreamTradeflow implements ModelInterface, ArrayAccess, \JsonSerializa
         'partners_complete' => 'getPartnersComplete',
         'team_name' => 'getTeamName',
         'lead_contact' => 'getLeadContact',
+        'lead_contacts' => 'getLeadContacts',
         'port_of_loading' => 'getPortOfLoading',
         'port_of_discharge' => 'getPortOfDischarge',
         'estimated_time_of_departure' => 'getEstimatedTimeOfDeparture',
@@ -429,6 +435,7 @@ class DownstreamTradeflow implements ModelInterface, ArrayAccess, \JsonSerializa
         $this->setIfExists('partners_complete', $data ?? [], null);
         $this->setIfExists('team_name', $data ?? [], null);
         $this->setIfExists('lead_contact', $data ?? [], null);
+        $this->setIfExists('lead_contacts', $data ?? [], null);
         $this->setIfExists('port_of_loading', $data ?? [], null);
         $this->setIfExists('port_of_discharge', $data ?? [], null);
         $this->setIfExists('estimated_time_of_departure', $data ?? [], null);
@@ -917,6 +924,33 @@ class DownstreamTradeflow implements ModelInterface, ArrayAccess, \JsonSerializa
             throw new \InvalidArgumentException('non-nullable lead_contact cannot be null');
         }
         $this->container['lead_contact'] = $lead_contact;
+
+        return $this;
+    }
+
+    /**
+     * Gets lead_contacts
+     *
+     * @return string[]|null
+     */
+    public function getLeadContacts()
+    {
+        return $this->container['lead_contacts'];
+    }
+
+    /**
+     * Sets lead_contacts
+     *
+     * @param string[]|null $lead_contacts Several people in your organisation, each as in `lead_contact`. Can be sent together with `lead_contact`, which then counts as the first. The list replaces the people an earlier message or upload named; people added in the app stay. An empty list removes whoever was named before.
+     *
+     * @return self
+     */
+    public function setLeadContacts($lead_contacts)
+    {
+        if (is_null($lead_contacts)) {
+            throw new \InvalidArgumentException('non-nullable lead_contacts cannot be null');
+        }
+        $this->container['lead_contacts'] = $lead_contacts;
 
         return $this;
     }

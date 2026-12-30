@@ -114,4 +114,13 @@ class DownstreamTradeflowPartnersInnerTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "lead_contacts"
+     */
+    public function testPropertyLeadContacts()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

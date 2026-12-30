@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **partners_complete** | **bool** | When true, partners not listed are removed. | [optional]
 **team_name** | **string** | Name of an existing team. Ignored when no team matches. | [optional]
 **lead_contact** | **string** | Email, full name or saved initials of an existing user in your organisation. Ignored when no user matches. | [optional]
+**lead_contacts** | **string[]** | Several people in your organisation, each as in &#x60;lead_contact&#x60;. Can be sent together with &#x60;lead_contact&#x60;, which then counts as the first. The list replaces the people an earlier message or upload named; people added in the app stay. An empty list removes whoever was named before. | [optional]
 **port_of_loading** | **string** | 5-character UN/LOCODE. | [optional]
 **port_of_discharge** | **string** | 5-character UN/LOCODE. | [optional]
 **estimated_time_of_departure** | **\DateTime** |  | [optional]
